@@ -1,0 +1,63 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/tests.css')
+
+block content
+  - var page = 'tests'
+
+  .page-header
+    h1.page-title Test Cases
+    if canEdit
+      a.btn.btn-primary(href='/tests/new') + New Test
+
+  form.filter-bar(method='GET' action='/tests')
+    select.filter-select(name='suite')
+      option(value='') All Suites
+      each s in suites
+        option(value=s.id selected=filters.suite == s.id) #{s.name}
+
+    select.filter-select(name='status')
+      option(value='') All Status
+      each st in ['passed','failed','pending']
+        option(value=st selected=filters.status === st) #{st}
+
+    select.filter-select(name='priority')
+      option(value='') All Priority
+      each p in ['high','medium','low']
+        option(value=p selected=filters.priority === p) #{p}
+
+    button.btn(type='submit') Filter
+    if filters.suite || filters.status || filters.priority
+      a.btn(href='/tests') Clear
+
+  if tests.length
+    table.test-table
+      thead
+        tr
+          th ID
+          th Title
+          th Suite
+          th Priority
+          th Status
+          th Actions
+      tbody
+        each t in tests
+          tr.test-row(data-id=t.id)
+            td.tc-id TC-#{String(t.id).padStart(3,'0')}
+            td.tc-title
+              span #{t.title}
+            td #{t.suite ? t.suite.name : '—'}
+            td
+              span.priority-badge(class=`pri-${t.priority}`) #{t.priority}
+            td
+              span.status-badge(class=`st-${t.status}`) #{t.status}
+                  
+            td.tc-actions
+              a.btn-sm(href=`/tests/${t.id}/view`) Add Results
+              if canEdit
+                a.btn-sm(href=`/tests/${t.id}/edit`) Edit
+                form(method='POST' action=`/tests/delete/${t.id}` style='display:inline')
+                  button.btn-sm.btn-danger(type='submit' onclick='return confirm("Delete?")') Del
+  else
+    .empty-state No test case match

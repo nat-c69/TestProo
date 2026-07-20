@@ -1,0 +1,25 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/chatbot.css')
+
+
+block content
+  - var page = 'chatbot'
+
+  .chat-wrapper
+    .chat-header
+      h1.page-title AI Assistant
+      p.chat-subtitle Ask me about your test cases, suites, tickets and projects.
+
+    .chat-messages#chat-messages
+      .chat-bubble.bot
+        .bubble-content Hi! I'm TestPro Assistant. Type "help" to see what I can answer.
+
+    .chat-input-row
+      input#chat-input.auth-input(
+        type='text'
+        placeholder='Ask something... e.g. "How many tests failed?"'
+        autocomplete='off'
+      )
+      button#chat-send.btn.btn-primary(type='button') Send

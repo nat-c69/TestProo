@@ -1,0 +1,62 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/tests.css')
+
+block content
+  - var page = 'tests'
+  - var isEdit = !!test
+
+  .page-header
+    h1.page-title #{isEdit ? 'Edit Test Case' : 'New Test Case'}
+    a.btn(href='/tests') Back
+
+  form.form-card(method='POST' action=action enctype='multipart/form-data')
+    .form-row
+      .field
+        label Title
+        input(type='text' name='title' required value=test ? test.title : '' placeholder='Describe what this test verifies')
+      .field
+        label Suite
+        select(name='suiteId' required)
+          each s in suites
+            option(value=s.id selected=test && test.suite_id === s.id) #{s.name}
+
+    .form-row
+      .field
+        label Priority
+        select(name='priority')
+          each p in ['high','medium','low']
+            option(value=p selected=test && test.priority === p) #{p}
+      .field
+        label Status
+        if isEdit
+          select(name='status')
+            each st in ['pending','passed','failed']
+              option(
+                value=st
+                selected=test && test.status === st
+              ) #{st}
+        else
+          input(type='hidden' name='status' value='pending')
+          input(type='text' value='pending' disabled)
+
+    .field
+      label Test Steps
+      textarea(name='steps' rows='5' placeholder='Write down the steps that you performed for this test') #{test ? test.steps : ''}
+
+    .field
+      label Expected Result
+      textarea(name='expected' rows='3' placeholder='What should happen?') #{test ? test.expected : ''}
+
+    .field
+      label Attachment
+      if isEdit && test.attachment
+        div(style='margin-bottom: 8px; font-size: 13px; color: var(--text2);')
+          | Current: 
+          a(href=`/uploads/${test.attachment}` target='_blank' style='color: var(--accent);') #{test.attachment}
+      input(type='file' name='attachment' style='margin-top:6px')
+
+    .form-actions
+      button.btn.btn-primary(type='submit') #{isEdit ? 'Save Changes' : 'Create Test Case'}
+      a.btn(href='/tests') Cancel

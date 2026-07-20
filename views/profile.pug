@@ -1,0 +1,120 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/profile.css')
+
+block content
+  - var page = 'profile'
+
+  .detail-header
+    .detail-breadcrumb
+      a(href='/dashboard') Back to Dashboard
+      span  / Profile
+    .detail-header-row
+      h1.detail-title Edit Profile
+
+  if success
+    .profile-alert.profile-alert-success
+      span ✓ #{success}
+
+  if error
+    .profile-alert.profile-alert-error
+      span #{error}
+
+  .profile-layout
+    .profile-col
+
+      .detail-card
+        h2.detail-card-title Profile Picture
+
+        .profile-avatar-section
+          .profile-avatar-wrapper
+            if user.profile_picture
+              img.profile-avatar(src=`/uploads/${user.profile_picture}` alt='Profile picture')
+            else
+              .profile-avatar-default
+                span #{user.username ? user.username.charAt(0).toUpperCase() : '?'}
+
+        form.profile-upload-form(method='POST' action='/profile/update' enctype='multipart/form-data')
+          input(type='hidden' name='username' value=user.username)
+          .profile-upload-row
+            label.btn.profile-upload-btn(for='avatar-input') Choose photo
+            input#avatar-input.profile-file-input(
+              type='file'
+              name='profile_picture'
+              accept='image/jpeg,image/png,image/gif,image/webp'
+            )
+            span.profile-file-name No file chosen
+          button.btn.btn-primary.profile-upload-submit(type='submit') Upload
+          p.profile-upload-hint Max 5 MB JPG, PNG or WebP
+
+      .detail-card
+        h2.detail-card-title Profile Info
+
+        form(method='POST' action='/profile/update' enctype='multipart/form-data')
+          .field
+            label.field-label Name
+            input.auth-input(
+              type='text'
+              name='username'
+              value=user.username
+              placeholder='Your name'
+              required
+            )
+          .field
+            label.field-label Email
+            input.auth-input(
+              type='email'
+              value=user.email
+              disabled
+            )
+            span.profile-readonly-hint cannot be changed
+
+          .form-actions
+            button.btn.btn-primary(type='submit') Save Changes
+
+    .profile-col
+      .detail-card.profile-password-card
+        h2.detail-card-title Change Password
+
+        form(method='POST' action='/profile/password')
+          .field
+            label.field-label Current Password
+            input.auth-input(
+              type='password'
+              name='current_password'
+              placeholder='Enter current password'
+              required
+            )
+
+          .field
+            label.field-label New Password
+            input.auth-input(
+              type='password'
+              name='new_password'
+              placeholder='Enter new password'
+              required
+            )
+          .field
+            label.field-label Confirm New Password
+            input.auth-input(
+              type='password'
+              name='confirm_password'
+              placeholder='Re-enter new password'
+              required
+              minlength='6'
+            )
+
+          .form-actions
+            button.btn.btn-primary(type='submit') Update Password
+
+  script.
+    const fileInput = document.getElementById('avatar-input');
+    const fileName  = document.querySelector('.profile-file-name');
+    if (fileInput && fileName) {
+      fileInput.addEventListener('change', () => {
+        fileName.textContent = fileInput.files.length
+          ? fileInput.files[0].name
+          : 'No file chosen';
+      });
+    }

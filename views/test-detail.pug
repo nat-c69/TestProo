@@ -1,0 +1,133 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/tests.css')
+
+block content
+  - var page = 'tests'
+
+  .detail-header
+    .detail-breadcrumb
+      a(href='/tests') Test Cases
+      span /TC-#{String(test.id).padStart(3,'0')}
+    .detail-header-row
+      h1.detail-title #{test.title}
+      .detail-badges
+        span.priority-badge(class=`pri-${test.priority}`) #{test.priority}
+        span.status-badge(class=`st-${test.status}`) #{test.status}
+        if test.status === 'failed'
+          a.btn.btn-raise-ticket(href=`/tickets/new?testId=${test.id}`) Raise Ticket
+        if canEdit
+          a.btn(href=`/tests/${test.id}/edit`) Edit Case
+
+  .detail-body
+    .detail-left
+      .detail-card
+        h2.detail-card-title Case Details
+        .detail-meta-grid
+          .dmg-item
+            span.dmg-label Suite
+            span.dmg-val #{test.suiteName}
+          .dmg-item
+            span.dmg-label Priority
+            span.dmg-val #{test.priority}
+          .dmg-item
+            span.dmg-label Status
+            span.dmg-val
+              span.status-badge(class=`st-${test.status}`) #{test.status}
+
+      .detail-card
+        h2.detail-card-title Test Steps
+        if test.steps
+          pre.detail-pre #{test.steps}
+        else
+          p.dmg-empty No steps
+
+      .detail-card
+        h2.detail-card-title Expected Result
+        if test.expected
+          pre.detail-pre #{test.expected}
+        else
+          p.dmg-empty No expected result
+
+        if test.attachment
+          div(style='margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);')
+            span.dmg-label Test Case Attachment
+            div(style='margin-top:6px')
+              a.btn.btn-secondary(href=`/uploads/${test.attachment}` target='_blank') View Attachment
+
+      if test.results && test.results.length > 0
+        each result, index in test.results
+          .detail-card.recorded-card
+            h2.detail-card-title
+              span Result ##{test.results.length - index}
+                span.status-badge(class=`st-${result.status}` style='margin-left: 10px; font-size: 9px; padding: 2px 6px;') #{result.status}
+              if result.user_record
+                .recorded-user
+                  span.recorded-by-label Recorded by:
+                  
+                  if result.user_record_avatar
+                    img.nav-avatar.recorded-avatar(src=`/uploads/${result.user_record_avatar}` alt='Avatar')
+                  else
+                    span.nav-avatar-default.recorded-avatar-default #{result.user_record.charAt(0).toUpperCase()}
+                    
+                  strong.recorded-username #{result.user_record}
+                  span.recorded-date(style='margin-left: 8px; font-size: 11px; color: var(--text2); font-family: var(--font-mono);') #{new Date(result.created_at).toLocaleString()}
+
+            if result.actual_steps
+              .dmg-item.recorded-step-item
+                span.dmg-label Actual Steps performed
+                pre.detail-pre.recorded-pre #{result.actual_steps}
+                
+            if result.actual_result
+              .dmg-item
+                span.dmg-label Actual Result
+                pre.detail-pre.recorded-pre #{result.actual_result}
+                
+            if result.attachment
+              .dmg-item
+                span.dmg-label Attachment
+                div(style='margin-top:6px')
+                  a.btn.btn-secondary(href=`/uploads/${result.attachment}` target='_blank') View Attachment
+
+    .detail-right
+      .detail-card.result-card
+        h2.detail-card-title
+          span Record Test Result
+
+        form(method='POST' action=`/tests/${test.id}/result` enctype='multipart/form-data')
+
+          .field
+            label.field-label Status
+            .status-radio-group
+              each st in ['passed', 'failed', 'pending']
+                label.status-radio(class=`sro-${st}`)
+                  input(type='radio' name='status' value=st checked=test.status===st)
+                  span #{st}
+
+          .field
+            label.field-label Actual Steps Performed
+            textarea.result-textarea(
+              name='actual_steps'
+              rows='6'
+              required
+              placeholder='Describe what you actually did step by step'
+            )
+
+          .field
+            label.field-label Actual Result
+            textarea.result-textarea(
+              name='actual_result'
+              required
+              rows='5'
+              placeholder='What actually happened? Include error messages, unexpected behaviour, etc'
+            )
+
+            
+          .field
+            label.field-label Attachment
+            input(type='file' name='attachment' style='margin-top:6px')
+
+          .form-actions
+            button.btn.btn-primary(type='submit') Save Result
+            a.btn(href='/tests') Back to List

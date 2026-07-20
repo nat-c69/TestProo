@@ -1,0 +1,171 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/projects.css')
+
+block content
+  - var page = 'projects'
+
+  .page-header
+    h1.page-title Projects
+    button.btn.btn-primary(onclick='toggleModal("project-modal")') + New Project
+
+  if inviteError
+    .flash-msg.flash-error #{inviteError}
+  if inviteSuccess
+    .flash-msg.flash-success #{inviteSuccess}
+
+  if projects.length
+    .project-grid
+      each p in projects
+        - var isAdmin = p.my_role === 'admin'
+        - var canEdit = p.my_role === 'admin' || p.my_role === 'manager'
+        .project-card
+          .project-card-header
+            .project-card-top
+              h3.project-name #{p.name}
+              .project-card-actions
+                if isAdmin
+                  button.sc-edit(type='button' onclick=`toggleEditForm('edit-${p.id}')` title='Edit project') Edit
+                if isAdmin
+                  form(method='POST' action=`/projects/${p.id}/delete` onsubmit='return confirm("Delete this project? All suites and data will be lost.")')
+                    button.sc-del(type='submit') ✕
+            p.project-desc #{p.description || 'No description.'}
+            if isAdmin
+              form.edit-project-form(id=`edit-${p.id}` method='POST' action=`/projects/${p.id}/edit`)
+                input.edit-project-input(
+                  type='text'
+                  name='name'
+                  value=p.name
+                  placeholder='Project name'
+                  required
+                )
+                input.edit-project-input(
+                  type='text'
+                  name='description'
+                  value=p.description || ''
+                  placeholder='Description (optional)'
+                )
+                .edit-project-actions
+                  button.btn-sm(type='submit' style='background:var(--accent);color:#0e0e0f;border-color:var(--accent);font-weight:600') Save
+                  button.btn-sm(type='button' onclick=`toggleEditForm('edit-${p.id}')`) Cancel
+            .project-duedate
+              if p.due_date
+                - var due = new Date(p.due_date)
+                - var now = new Date()
+                - var overdue = due < now
+                span.due-label Due:&nbsp;
+                span(class=overdue ? 'due-overdue' : 'due-ok') #{due.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
+              else
+                span.due-label.due-none No due date set
+            if canEdit
+             form.duedate-form(method='POST' action=`/projects/${p.id}/duedate`)
+                input.duedate-input(type='date' name='due_date' value=p.due_date ? new Date(p.due_date).toISOString().split('T')[0] : '')
+                button.btn-sm(type='submit') Set
+
+          .project-stats
+            .project-stat
+              span.project-stat-num #{p.suite_count || 0}
+              span.project-stat-label suites
+            .project-stat
+              span.project-stat-num #{p.test_count || 0}
+              span.project-stat-label tests
+            .project-stat
+              span.project-stat-num.pass-num #{p.passed || 0}
+              span.project-stat-label passed
+            .project-stat
+              span.project-stat-num.fail-num #{p.failed || 0}
+              span.project-stat-label failed
+
+          .project-members-section
+            .members-heading-row
+              - var acceptedCount = p.members ? p.members.filter(m => m.status === 'accepted').length : 0
+              h4.members-heading Members (#{acceptedCount})
+              if isAdmin
+                a.members-manage-link(href=`/members/${p.id}`) Manage 
+              else
+                a.members-manage-link(href=`/members/${p.id}/view`) View 
+            if p.members && p.members.length
+              .members-list
+                each m in p.members.slice(0, 2)
+                  .member-item(title=`${m.username} — ${m.role || m.status}`)
+                    if m.profile_picture
+                      img.member-avatar(src=`/uploads/${m.profile_picture}` alt=m.username)
+                    else
+                      .member-avatar.member-avatar-placeholder #{m.username.charAt(0).toUpperCase()}
+                    span.member-name #{m.username}
+                    if m.status === 'pending'
+                      span.member-badge.badge-pending Pending
+                    else
+                      span.member-badge(class=`role-${m.role}`) #{m.role}
+            else
+              p.members-empty No members yet.
+
+            if p.my_role === 'admin'
+              .invite-form-wrap
+                form.invite-form(method='POST' action=`/projects/${p.id}/invite`)
+                  input.invite-input(
+                    type='email'
+                    name='email'
+                    placeholder='Invite by email…'
+                    required
+                  )
+                  select.invite-role-select(name='role')
+                    option(value='tester') Tester
+                    option(value='manager') Manager
+                  button.btn.btn-invite(type='submit') Invite
+
+          .project-card-footer
+            - var total = (p.passed || 0) + (p.failed || 0)
+            - var pct = total ? Math.round((p.passed || 0) / total * 100) : 0
+            .mini-bar(style='margin-bottom:10px')
+              .mini-fill(style=`width:${pct}%` class=pct < 50 ? 'danger' : pct < 80 ? 'warn' : '')
+            form(method='POST' action='/projects/switch' style='display:inline')
+              input(type='hidden' name='projectId' value=p.id)
+              button.btn.btn-primary(type='submit' style='width:100%;justify-content:center') Switch to Project
+  else
+    .empty-state No projects yet. Create one to get started
+
+  .modal-backdrop#project-modal(style='display:none')
+    .modal
+      h2.modal-title New Project
+      form(method='POST' action='/projects')
+        .field
+          label Name
+          input(type='text' name='name' required placeholder='Project name')
+        .field
+          label Description
+          input(type='text' name='description' placeholder='Optional description')
+        .field
+          label Due date
+          input(type='date' name='due_date')
+        .modal-actions
+          button.btn.btn-primary(type='submit') Create Project
+          button.btn(type='button' onclick='toggleModal("project-modal")') Cancel
+
+block scripts
+  script.
+    function toggleEditForm(id) {
+      const form = document.getElementById(id);
+      if (!form) return;
+      const isHidden = form.style.display === 'none' || form.style.display === '';
+      form.style.display = isHidden ? 'flex' : 'none';
+      if (isHidden) form.querySelector('input[name="name"]').focus();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date();
+      today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+      const todayStr = today.toISOString().split('T')[0];
+      
+      const dateInputs = document.querySelectorAll('input[type="date"]');
+      dateInputs.forEach(input => {
+        input.setAttribute('min', todayStr);
+        input.addEventListener('input', function() {
+          if (this.value && this.value < todayStr) {
+            this.setCustomValidity("Please select a due date that is after today.");
+          } else {
+            this.setCustomValidity("");
+          }
+        });
+      });
+    });

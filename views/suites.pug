@@ -1,0 +1,99 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/suites.css')
+
+block content
+  - var page = 'suites'
+
+  .page-header
+    h1.page-title
+      | Suites
+      span.page-title-sub  — #{activeProjectName}
+      if !canEdit
+        span.page-title-sub  that you are assigned to 
+    if canEdit
+      button.btn.btn-primary(onclick='toggleModal("suite-modal")') + New Suite
+
+  if suites.length
+    .suite-grid
+      each suite in suites
+        .suite-card
+          .sc-header.sc-header--col
+            if canEdit
+              form.edit-suite-form.edit-suite-form--hidden(id=`edit-suite-${suite.id}` method='POST' action=`/suites/${suite.id}/edit`)
+                input.edit-suite-input(type='text' name='name' value=suite.name required)
+                textarea.edit-suite-textarea(name='description' rows='2' placeholder='Description (optional)') #{suite.description}
+                div.edit-suite-actions
+                  button.btn-sm.btn-sm--save(type='submit') Save
+                  button.btn-sm(type='button' onclick=`toggleEditSuite('${suite.id}')`) Cancel
+
+            div.sc-name-wrap(id=`view-suite-${suite.id}`)
+              div.sc-name-row
+                h3.sc-name #{suite.name}
+                if canEdit
+                  div.sc-edit-btns
+                    button.sc-edit-btn(type='button' onclick=`toggleEditSuite('${suite.id}')`) &#x1F58A Edit
+                    form(method='POST' action=`/suites/delete/${suite.id}` onsubmit='return confirm("Delete this suite and all its tests?")')
+                      button.sc-del(type='submit') &#10060
+              p.sc-desc #{suite.description}
+
+          if canEdit && suite.assignees
+            .sc-assignees
+              span.sc-assignees-label Assigned:&nbsp;
+              span.sc-assignees-val #{suite.assignees}
+
+          .sc-footer
+            .sc-bars
+              - var pct = suite.total ? Math.round(suite.passed / suite.total * 100) : 0
+              .mini-bar
+                .mini-fill(style=`width:${pct}%` class=pct < 50 ? 'danger' : pct < 80 ? 'warn' : '')
+            .sc-counts
+              span.tag-pass Pass #{suite.passed || 0}
+              span.tag-fail Fail #{suite.failed || 0}
+              span.sc-total #{suite.total || 0} tests
+            .sc-actions
+              a.sc-link(href=`/tests?suite=${suite.id}`) View 
+              if canEdit
+                a.sc-link.sc-assign-link(href=`/suites/${suite.id}/assign`) Assign 
+  else
+    .empty-state
+      | No suites found.
+      if canEdit
+        |  
+        a.empty-create-link(onclick='toggleModal("suite-modal")') Create one 
+
+  if canEdit
+    .modal-backdrop.modal-backdrop--hidden#suite-modal
+      .modal
+        h2.modal-title New Suite
+        form(method='POST' action='/suites')
+          .field
+            label Name
+            input(type='text' name='name' required placeholder='e.g. Payments')
+          .field
+            label Description
+            input(type='text' name='description' placeholder='What does this suite cover?')
+          .field
+            label Project
+            select(name='project_id')
+              if allProjects
+                each proj in allProjects
+                  option(value=proj.id selected=activeProjectId == proj.id) #{proj.name}
+          .modal-actions
+            button.btn.btn-primary(type='submit') Create Suite
+            button.btn(type='button' onclick='toggleModal("suite-modal")') Cancel
+
+block scripts
+  script.
+    function toggleEditSuite(id) {
+      const form = document.getElementById(`edit-suite-${id}`);
+      const view = document.getElementById(`view-suite-${id}`);
+      if (!form || !view) return;
+      
+      const isHidden = form.style.display === 'none';
+      form.style.display = isHidden ? 'flex' : 'none';
+      view.style.display = isHidden ? 'none' : 'flex';
+      
+      if (isHidden) form.querySelector('input').focus();
+    }

@@ -1,0 +1,101 @@
+extends layout
+
+block content
+  - var hideNav = true
+  .auth-page
+    .auth-card
+      .auth-brand
+        span.auth-logo TP
+        span.auth-logo-label TestPro
+
+      h2.auth-title Create Account
+      if error
+        .auth-error
+          span #{error}
+
+      form.auth-form#register-form(method='post')
+        .field
+          label.field-label(for='name') Name
+          input.auth-input#name(
+            type='text'
+            name='name'
+            placeholder='Your full name'
+            required
+          )
+
+        .field
+          label.field-label(for='email') Email
+          input.auth-input#email(
+            type='email'
+            name='email'
+            placeholder='@gmail.com'
+            required
+          )
+
+        .field
+          label.field-label(for='password') Password
+          input.auth-input#password(
+            type='password'
+            name='password'
+            placeholder='Min. 6 characters'
+            required
+          )
+
+        .field
+          label.field-label(for='confirm_password') Confirm Password
+          input.auth-input#confirm_password(
+            type='password'
+            name='confirm_password'
+            placeholder='Repeat your password'
+            required
+          )
+
+        .password-rules
+          span.rule#reg-rule-length &#10060; At least 6 characters
+          span.rule#reg-rule-match &#10060; Passwords match
+
+        .auth-actions
+          button.btn.btn-primary.auth-submit#register-submit(type='submit') Create Account
+          button.btn(type='reset') Reset
+
+      .auth-footer
+        p Already have an account?&nbsp;
+          a(href='/login') Login here
+
+block scripts
+  script.
+    const pw  = document.getElementById('password');
+    const cpw = document.getElementById('confirm_password');
+    const ruleLen = document.getElementById('reg-rule-length');
+    const ruleMat = document.getElementById('reg-rule-match');
+    const form = document.getElementById('register-form');
+
+    function validate() {
+      const len   = pw.value.length >= 6;
+      const match = pw.value === cpw.value && cpw.value !== '';
+
+      ruleLen.textContent = (len   ? '\u2705' : '\u274C') + ' At least 6 characters';
+      ruleLen.className = 'rule ' + (len   ? 'rule-ok' : '');
+
+      ruleMat.textContent = (match ? '\u2705' : '\u274C') + ' Passwords match';
+      ruleMat.className = 'rule ' + (match ? 'rule-ok' : '');
+    }
+
+    pw.addEventListener('input',  validate);
+    cpw.addEventListener('input', validate);
+
+    form.addEventListener('submit', (e) => {
+      if (pw.value.length < 6) {
+        e.preventDefault();
+        ruleLen.textContent = '\u274C At least 6 characters';
+        ruleLen.className   = 'rule';
+        pw.focus();
+        return;
+      }
+      if (pw.value !== cpw.value) {
+        e.preventDefault();
+        ruleMat.textContent = '\u274C Passwords match';
+        ruleMat.className   = 'rule';
+        cpw.focus();
+      }
+    });

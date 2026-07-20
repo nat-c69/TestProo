@@ -1,0 +1,114 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/tests.css')
+  link(rel='stylesheet', href='/css/tickets.css')
+
+block content
+  - var page = 'tickets'
+
+  .page-header
+    h1.page-title Raise Ticket
+    a.btn(href=`/tests/${test.id}/view`) Back to Test
+
+  .ticket-new-body
+    .ticket-new-left
+      .detail-card
+        h2.detail-card-title Failed Test
+        .tk-test-context
+          .dmg-item
+            span.dmg-label ID
+            span.dmg-val TC-#{String(test.id).padStart(3,'0')}
+          .dmg-item
+            span.dmg-label Suite
+            span.dmg-val #{test.suiteName}
+          .dmg-item.dmg-full
+            span.dmg-label Title
+            span.dmg-val #{test.title}
+          if test.actual_result
+            .dmg-item.dmg-full
+              span.dmg-label Actual Result
+              pre.detail-pre #{test.actual_result}
+
+    .ticket-new-right
+      .detail-card
+        h2.detail-card-title Ticket Details
+
+        form.auth-form(method='POST' action='/tickets' enctype='multipart/form-data')
+          input(type='hidden' name='test_case_id' value=test.id)
+
+          .field
+            label.field-label Title
+            input.auth-input#ticket-title(
+              type='text'
+              name='title'
+              required
+              placeholder='Short description of the issue'
+              value=`[TC-${String(test.id).padStart(3,'0')}] ${test.title} — failed`
+            )
+            button#detect-btn(type='button') Detect Similar Tickets
+            #duplicate-warning(style='display:none')
+
+          .field
+            label.field-label Description
+            textarea.result-textarea(
+              name='description'
+              rows='5'
+              placeholder='Steps to reproduce, environment details, logs...'
+            )
+
+          .field
+            label.field-label Severity
+            select.auth-input.auth-select(name='severity')
+              option(value='critical') Critical — blocks release
+              option(value='high') High — major functionality broken
+              option(value='medium' selected) Medium — partial functionality affected
+              option(value='low') Low — cosmetic or minor
+
+          .field
+            label.field-label Attachment
+            input.auth-input(type='file' name='attachment' style='margin-top:6px; padding:6px')
+
+        
+          .form-actions
+            button.btn.btn-primary(type='submit') Raise Ticket
+            a.btn(href=`/tests/${test.id}/view`) Cancel
+
+  script.
+    const titleInput = document.getElementById('ticket-title');
+    const warningBox = document.getElementById('duplicate-warning');
+    const detectBtn  = document.getElementById('detect-btn');
+
+    detectBtn.addEventListener('click', async () => {
+      const query = titleInput.value.trim();
+
+      if (query.length < 3) {
+        warningBox.style.display = 'block';
+        warningBox.innerHTML = '<p>Please enter a longer title before detecting.</p>';
+        return;
+      }
+
+      detectBtn.disabled = true;
+      detectBtn.textContent = 'Searching.';
+
+      const res = await fetch(`/tickets/check-duplicates?query=${encodeURIComponent(query)}`);
+      const matches = await res.json();
+
+      detectBtn.disabled = false;
+      detectBtn.textContent = 'Detect Similar Tickets';
+
+      if (matches.length === 0) {
+        warningBox.style.display = 'block';
+        warningBox.innerHTML = '<p>&#9989; No similar tickets found.</p>';
+        return;
+      }
+      warningBox.style.display = 'block';
+      warningBox.innerHTML = `
+        <strong> ${matches.length} similar ticket(s) found. Please review before submitting:</strong>
+        <ul>
+          ${matches.map(t =>
+            `<li><a href="/tickets/${t.id}" target="_blank">#${t.id} — ${t.title} (${t.severity})</a></li>`
+          ).join('')}
+        </ul>
+      `;
+    });

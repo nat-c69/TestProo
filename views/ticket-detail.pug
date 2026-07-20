@@ -1,0 +1,108 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/tests.css')
+  link(rel='stylesheet', href='/css/tickets.css')
+
+block content
+  - var page = 'tickets'
+
+  .detail-header
+    .detail-breadcrumb
+      a(href='/tickets') Tickets
+      span  /  TK-#{String(ticket.id).padStart(4,'0')}
+    .detail-header-row
+      h1.detail-title #{ticket.title}
+      .detail-badges
+        span.sev-badge(class=`sev-${ticket.severity}`) #{ticket.severity}
+        span.tkt-status-badge(class=`tks-${ticket.status}`) #{ticket.status.replace('_',' ')}
+
+  .detail-body
+    .detail-left
+      .detail-card
+        h2.detail-card-title Ticket Info
+        .detail-meta-grid
+          .dmg-item
+            span.dmg-label Linked Test
+            span.dmg-val
+              a(href=`/tests/${ticket.test_case_id}/view`) TC-#{String(ticket.test_case_id).padStart(3,'0')} — #{ticket.test_title}
+          .dmg-item
+            span.dmg-label Suite
+            span.dmg-val #{ticket.suite_name}
+          .dmg-item
+            span.dmg-label Raised By
+            span.dmg-val #{ticket.raised_by}
+          .dmg-item
+            span.dmg-label Created
+            span.dmg-val #{new Date(ticket.created_at).toLocaleString()}
+          if ticket.attachment
+            .dmg-item(style='margin-top:14px')
+              span.dmg-label Attachment
+              span.dmg-val
+                a.btn.btn-secondary(href=`/uploads/${ticket.attachment}` target='_blank' style='display:inline-block') View Attachment
+        if ticket.description
+          .dmg-item(style='margin-top:14px')
+            span.dmg-label Description
+            pre.detail-pre(style='margin-top:6px') #{ticket.description}
+
+      if ticket.test_actual_result
+        .detail-card
+          h2.detail-card-title Test Failure Snapshot
+          if ticket.test_steps
+            .dmg-item(style='margin-bottom:12px')
+              span.dmg-label Expected Steps
+              pre.detail-pre(style='margin-top:6px') #{ticket.test_steps}
+          .dmg-item
+            span.dmg-label Actual Result
+            pre.detail-pre(style='margin-top:6px') #{ticket.test_actual_result}
+
+      .detail-card#comments
+        h2.detail-card-title
+          span Comments
+          span.comment-count  #{comments.length}
+
+        if comments.length
+          .comment-list
+            each c in comments
+              .comment-item
+                .comment-header(style='align-items: center;')
+                  .comment-author-info(style='display: flex; align-items: center; gap: 8px;')
+                    if c.profile_picture
+                      img.nav-avatar(src=`/uploads/${c.profile_picture}` alt='Avatar' style='width: 28px; height: 28px; margin: 0;')
+                    else
+                      span.nav-avatar-default(style='width: 28px; height: 28px; font-size: 14px; margin: 0; line-height: 28px;') #{c.author.charAt(0).toUpperCase()}
+                    span.comment-author(style='margin: 0;') #{c.author}
+                  span.comment-time #{new Date(c.created_at).toLocaleString()}
+                p.comment-body #{c.comment}
+        else
+          p.dmg-empty(style='margin-bottom:16px') No comments yet
+
+        form.comment-form(method='POST' action=`/tickets/${ticket.id}/comments#comments`)
+          .field
+            label.field-label Comment
+            textarea.result-textarea(
+              name='comment'
+              rows='4'
+              placeholder='Add a comment, update, or next steps...'
+              required
+            )
+          button.btn.btn-primary(type='submit' style='margin-top:10px') Post Comment
+
+    .detail-right
+
+      .detail-card.result-card
+        h2.detail-card-title Update Status
+
+        form(method='POST' action=`/tickets/${ticket.id}/status`)
+          .status-radio-group(style='flex-direction:column;gap:6px')
+            each st in ['open','in_progress','resolved','closed']
+              label.status-radio(class=`sro-tkt-${st}`)
+                input(type='radio' name='status' value=st checked=ticket.status===st)
+                span #{st.replace('_',' ')}
+          button.btn.btn-primary(type='submit' style='width:100%;justify-content:center;margin-top:14px') Update Status
+
+      if canDelete
+        .detail-card(style='margin-top:16px')
+          h2.detail-card-title Danger Zone
+          form(method='POST' action=`/tickets/${ticket.id}/delete` onsubmit='return confirm("Delete this ticket and all comments?")')
+            button.btn.btn-danger(type='submit' style='width:100%;justify-content:center') Delete Ticket

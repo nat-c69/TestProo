@@ -1,0 +1,71 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/dashboard.css')
+
+block content
+  - var page = 'dashboard'
+  .dashboard
+    .dash-header
+      .dash-header-top
+        div
+          h1.display-title TestPro
+          p.dash-sub
+            span.dash-project-scope #{activeProjectName}
+
+    .stat-grid
+      .stat-card.stat-pass
+        .stat-num #{passed || 0}
+        .stat-label Passing
+      .stat-card.stat-fail
+        .stat-num #{failed || 0}
+        .stat-label Failing
+      .stat-card.stat-pending
+        .stat-num #{pending || 0}
+        .stat-label Pending
+      .stat-card.stat-total
+        .stat-num #{totalTests || 0}
+        .stat-label Total Cases
+
+    .dash-body
+      .dash-section
+        h2.section-title Suite Health
+        if suites.length
+          .suite-health-grid
+            each suite in suites
+              - var sTotal  = testCases.filter(t => t.suiteId === suite.id).length
+              - var sPassed = testCases.filter(t => t.suiteId === suite.id && t.status === 'passed').length
+              - var sFailed = testCases.filter(t => t.suiteId === suite.id && t.status === 'failed').length
+              - var percentage = sTotal ? Math.round(sPassed / sTotal * 100) : 0
+              a.suite-health-card(href=`/tests?suite=${suite.id}`)
+                .shc-top
+                  span.shc-name #{suite.name}
+                  span.shc-percentage #{percentage}%
+                .shc-bar
+                  .shc-fill(style=`width:${percentage}%`)
+                .shc-counts
+                  span Pass #{sPassed}
+                  span Fail #{sFailed}
+                  span Total #{sTotal}
+        else
+          p.empty-state
+            | No suites in this project yet.
+            if canEdit
+              |  
+              a(href='/suites') Create one 
+
+      .dash-section
+        h2.section-title Recent Failures
+        - var failures = testCases.filter(t => t.status === 'failed').slice(0,5)
+        if failures.length
+          .failure-list
+            each t in failures
+              - var suite = suites.find(s => s.id === t.suiteId)
+              .failure-row
+                .fail-meta
+                  span.fail-id TC-#{String(t.id).padStart(3,'0')}
+                  span.fail-suite #{suite ? suite.name : '—'}
+                span.fail-title #{t.title}
+                a.fail-edit(href=`/tests/${t.id}/view`) View 
+        else
+          p.empty-state No failures. Good job!

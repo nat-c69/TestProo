@@ -1,0 +1,45 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/suites.css')
+
+block content
+  - var page = 'suites'
+
+  .page-header
+    h1.page-title Assign members to suites
+    a.btn(href='/suites') Back to Suites
+  .assign-body
+    .detail-card
+      h2.detail-card-title
+        span Suite:&nbsp;
+        span.assign-suite-name #{suite.name}
+      p.sc-desc #{suite.description}
+
+    .detail-card
+      h2.detail-card-title Select members to Assign
+
+      if testers.length
+        form(method='POST' action=`/suites/${suite.id}/assign`)
+          .tester-checklist
+            each tester in testers
+              label.tester-check-item(class=assigned.includes(tester.username) ? 'is-assigned' : '')
+                input(
+                  type='checkbox'
+                  name='testers'
+                  value=tester.username
+                  checked=assigned.includes(tester.username)
+                )
+                .tester-check-info
+                  if tester.profile_picture
+                    img.nav-avatar(src=`/uploads/${tester.profile_picture}` alt='')
+                  span.tester-name #{tester.username}
+                  span.nav-role-badge(class=tester.projectRole === 'admin' ? 'role-admin' : tester.projectRole === 'manager' ? 'role-manager' : 'role-tester') #{tester.projectRole}
+                  if assigned.includes(tester.username)
+                    span.tester-tag currently assigned
+
+          .form-actions(style='margin-top:20px')
+            button.btn.btn-primary(type='submit') Save Assignments
+            a.btn(href='/suites') Cancel
+      else
+        .empty-state No members have accepted an invite to this project yet.

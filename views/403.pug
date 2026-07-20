@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  .auth-page
+    - var hideNav = false
+    .auth-card(style='text-align:center')
+      .auth-brand(style='justify-content:center')
+        span.auth-logo TG
+      h2.auth-title(style='color:#e05252') Access Denied
+      p(style='color:#9d9b95;font-size:13px;margin-bottom:24px') You don't have permission to view this page. 
+      a.btn.btn-primary(href='/dashboard') Go to Dashboard

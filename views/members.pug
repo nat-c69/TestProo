@@ -1,0 +1,57 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/members.css')
+
+block content
+  - var page = 'projects'
+
+  .page-header
+    h1.page-title
+      | #{viewOnly ? 'Members' : 'Manage Members'}
+      span.page-title-sub  — #{project.name}
+    a.btn(href='/projects') Back to Projects
+
+  if flashError
+    .flash-msg.flash-error #{flashError}
+  if flashSuccess
+    .flash-msg.flash-success #{flashSuccess}
+
+  .members-manage-grid
+    each m in members
+      .member-manage-card
+        .member-manage-left
+          if m.profile_picture
+            img.member-avatar-lg(src=`/uploads/${m.profile_picture}` alt=m.username)
+          else
+            .member-avatar-lg.member-avatar-placeholder-lg #{m.username.charAt(0).toUpperCase()}
+          .member-manage-info
+            span.member-manage-name #{m.username}
+            if !viewOnly
+              span.member-manage-email #{m.email}
+            span.member-status-badge(class=m.status === 'pending' ? 'badge-pending' : 'badge-accepted') #{m.status}
+
+        .member-manage-right
+          if viewOnly
+            span.member-badge(class=`role-${m.role}`) #{m.role}#{m.username === currentUser ? ' (you)' : ''}
+          else
+            if m.status === 'accepted' && m.username !== currentUser
+              form.role-form(method='POST' action=`/members/${project.id}/assign-role`)
+                input(type='hidden' name='username' value=m.username)
+                select.role-select(name='role')
+                  each r in ['manager', 'tester']
+                    option(value=r selected=m.role === r) #{r}
+                button.btn.btn-sm-role(type='submit') Save Role
+            else if m.username === currentUser
+              span.member-badge(class=`role-${m.role}`) #{m.role} (you)
+            else
+              span.member-badge.badge-pending awaiting response
+
+            if m.username !== currentUser
+              form.remove-form(
+                method='POST'
+                action=`/members/${project.id}/remove`
+                onsubmit=`return confirm("Remove ${m.username} from this project? Their suite assignments will also be deleted.")`
+              )
+                input(type='hidden' name='username' value=m.username)
+                button.member-remove-btn(type='submit' title='Remove member') Remove

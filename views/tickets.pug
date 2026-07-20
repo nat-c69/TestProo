@@ -1,0 +1,48 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/tickets.css')
+
+block content
+  - var page = 'tickets'
+
+  .page-header
+    h1.page-title Tickets
+    a.btn.btn-primary(href='/tests?status=failed') + Raise from Failed Test
+
+  form.filter-bar(method='GET' action='/tickets')
+    select.filter-select(name='status')
+      option(value='') All Status
+      each st in ['open','in_progress','resolved','closed']
+        option(value=st selected=filters.status===st) #{st.replace('_',' ')}
+    select.filter-select(name='severity')
+      option(value='') All Severity
+      each sv in ['critical','high','medium','low']
+        option(value=sv selected=filters.severity===sv) #{sv}
+    button.btn(type='submit') Filter
+    if filters.status || filters.severity
+      a.btn(href='/tickets') Clear
+
+  if tickets.length
+    .ticket-list
+      each tk in tickets
+        a.ticket-card(href=`/tickets/${tk.id}`)
+          .tc-top
+            .tc-left
+              .tc-id-row
+                span.ticket-id TK-#{String(tk.id).padStart(4,'0')}
+                span.ticket-suite #{tk.suite_name}
+              h3.ticket-title #{tk.title}
+              .ticket-test-ref
+                span.ticket-test-label failed test:&nbsp;
+                span #{tk.test_title}
+            .tc-right
+              span.sev-badge(class=`sev-${tk.severity}`) #{tk.severity}
+              span.tkt-status-badge(class=`tks-${tk.status}`) #{tk.status.replace('_',' ')}
+          .tc-bottom
+            .tc-meta
+              span.tc-meta-item &#x1F464 #{tk.raised_by}
+              span.tc-meta-item  #{tk.comment_count} comment#{tk.comment_count !== 1 ? 's' : ''}
+              span.tc-meta-item &#x1F4C6  #{new Date(tk.created_at).toLocaleDateString()}
+  else
+    .empty-state No tickets yet

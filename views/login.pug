@@ -1,0 +1,40 @@
+extends layout
+block content
+  .auth-page
+    .auth-card
+      .auth-brand
+        span.auth-logo TP
+        span.auth-logo-label TestPro
+      h2.auth-title Login
+
+      if error
+        .auth-error
+          span #{error}
+
+      form.auth-form(action='/login' method='post')
+        .field
+          label.field-label(for='email') Email Address
+          input.auth-input#email(
+            type='email'
+            name='user_email'
+            placeholder='you@company.com'
+            required
+          )
+
+        .field
+          label.field-label(for='password') Password
+          input.auth-input#password(
+            type='password'
+            name='user_password'
+            placeholder='Input password'
+            required
+          )
+
+        .auth-forgot
+          a(href='/forgot-password') Forgot password?
+
+        button.btn.btn-primary.auth-submit(type='submit') Login
+
+      .auth-footer
+        p Don't have an account?&nbsp;
+          a(href='/register') Register here

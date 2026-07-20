@@ -1,0 +1,113 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title TestGrid — #{title || 'Dashboard'}
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='/css/base.css')
+    link(rel='stylesheet', href='/css/layout.css')
+    link(rel='stylesheet', href='/css/components.css')
+    link(rel='stylesheet', href='/css/forms.css')
+    block styles
+    link(rel='stylesheet', href='/css/responsive.css')
+
+  body
+    if hideNav
+      block content
+    else
+      nav.nav
+        a.nav-brand(href='/dashboard') TP
+        .nav-links
+          a(href='/dashboard' class=page == 'dashboard' ? 'active' : '') Dashboard
+          a(href='/suites' class=page == 'suites' ? 'active' : '') Suites
+          a(href='/tests' class=page == 'tests' ? 'active' : '') Test Cases
+          a(href='/tickets' class=page == 'tickets' ? 'active' : '') Tickets
+        .nav-right
+          if sessionUser
+            a.nav-notif-link(href='/notifications' title='Notifications')
+              span &#128276
+              if unreadCount > 0
+                span.nav-notif-badge#notif-badge #{unreadCount}
+          if projectRole
+            span.nav-role-badge(class=projectRole === 'admin' ? 'role-admin' : projectRole === 'manager' ? 'role-manager' : 'role-tester') #{projectRole}
+          if sessionUser
+            a.nav-user-link(href='/profile' title='Edit Profile')
+              if sessionProfilePicture
+                img.nav-avatar(src=`/uploads/${sessionProfilePicture}` alt='Avatar')
+              else
+                span.nav-avatar-default #{sessionUser.charAt(0).toUpperCase()}
+              span #{sessionUser}
+          a.nav-logout(href='/logout') Logout
+
+      .main-sidebar
+        aside.sidebar
+          .sidebar-section
+            a.manage-projects-btn(href='/projects') Manage Projects →
+
+            if allProjects && allProjects.length
+              .sidebar-project-list
+                each proj in allProjects
+                  form(method='POST' action='/projects/switch')
+                    input(type='hidden' name='projectId' value=proj.id)
+                    button.sidebar-project-btn(
+                      type='submit'
+                      class=activeProjectId == proj.id ? 'active' : ''
+                      title=proj.name
+                    ) #{proj.name}
+            else
+              p.sidebar-empty No projects yet
+        main.app-content
+          block content
+
+      if sessionUser
+        a.chat-launcher(
+          href='/chatbot'
+          class=page == 'chatbot' ? 'active' : ''
+          aria-label='Open AI assistant'
+          title='Open AI assistant'
+        )
+          span.chat-launcher-icon(aria-hidden='true')
+            span
+            span
+            span
+          span.chat-launcher-text AI
+    script(src='/js/app.js')
+    if !hideNav && sessionUser
+      script(src='/socket.io/socket.io.js')
+      script.
+        const socket = io();
+        socket.emit('register', '#{sessionUser}');
+
+        socket.on('notification', (data) => {
+          let badge = document.getElementById('notif-badge');
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.id = 'notif-badge';
+            badge.className = 'nav-notif-badge';
+            document.querySelector('.nav-notif-link').appendChild(badge);
+          }
+          const count = parseInt(badge.textContent || '0') + 1;
+          badge.textContent = count;
+          badge.style.display = 'inline-flex';
+
+          showToast(data.message);
+        });
+
+        function showToast(message) {
+          const toast = document.createElement('div');
+          toast.className = 'toast-notification';
+          toast.textContent = message;
+          document.body.appendChild(toast);
+
+          requestAnimationFrame(() => toast.classList.add('toast-visible'));
+
+          setTimeout(() => {
+            toast.classList.remove('toast-visible');
+            setTimeout(() => toast.remove(), 300);
+          }, 5000);
+        }
+
+    block scripts

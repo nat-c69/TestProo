@@ -1,0 +1,68 @@
+extends layout
+
+block styles
+  link(rel='stylesheet', href='/css/notifications.css')
+
+block content
+  - var page = 'notifications'
+
+  .page-header
+    h1.page-title Notifications
+    if notifications.length
+      .notif-toolbar
+        label.notif-select-all-label(for='select-all-cb')
+          input#select-all-cb(type='checkbox' onchange='toggleSelectAll(this)')
+          span Select all
+        button#delete-selected-btn.btn.btn-danger(
+          type='button'
+          onclick='deleteSelected()'
+          disabled
+        ) Delete selected
+
+  if notifications.length
+    .notif-list#notif-list
+      each n in notifications
+        .notif-item(class=n.is_read && n.type === 'project_invite' ? '' : 'notif-unread' data-id=n.id)
+          label.notif-checkbox-wrap
+            input.notif-checkbox(
+              type='checkbox'
+              value=n.id
+              onchange='updateDeleteBtn()'
+            )
+
+          .notif-icon
+            if n.type === 'suite_assigned'
+              span &#128101
+            else if n.type === 'suite_completed'
+              span &#9989
+            else if n.type === 'project_due'
+              span &#9200
+            else if n.type === 'project_invite'
+              span &#128140
+            else if n.type === 'invite_accepted'
+              span &#127881
+            else
+              span &#128276
+          .notif-content
+            span.notif-message #{n.message}
+            span.notif-time #{new Date(n.created_at).toLocaleString()}
+
+          if n.type === 'project_invite' && !n.is_read
+            .notif-invite-actions(data-notif-id=n.id)
+              button.btn.btn-invite-accept(
+                type='button'
+                data-id=n.id
+                onclick='handleInvite(this, "accept")'
+              ) Accept
+              button.btn.btn-invite-decline(
+                type='button'
+                data-id=n.id
+                onclick='handleInvite(this, "decline")'
+              ) Decline
+          else if n.type === 'project_invite' && n.is_read
+            .notif-invite-actioned Responded
+  else
+    .empty-state No notifications yet
+
+block scripts
+  script(src='/js/notifications.js')
