@@ -1,0 +1,287 @@
+/* Override: make the project name in the suites page title match the heading size */
+.page-title .page-title-sub {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.suite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.suite-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.suite-card:hover {
+  border-color: var(--border2);
+}
+
+.sc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.sc-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sc-del {
+  background: none;
+  border: none;
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 0 0 8px;
+}
+
+.sc-del:hover {
+  color: var(--fail);
+}
+
+.sc-desc {
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 14px;
+}
+
+.mini-bar {
+  height: 3px;
+  background: var(--bg3);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.mini-fill {
+  height: 100%;
+  background: var(--pass);
+  border-radius: 2px;
+  transition: width 0.4s;
+}
+
+.mini-fill.warn {
+  background: var(--warn);
+}
+
+.mini-fill.danger {
+  background: var(--fail);
+}
+
+.sc-counts {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 11px;
+}
+
+.sc-total {
+  color: var(--text2);
+  margin-left: auto;
+}
+
+.sc-link {
+  font-size: 11px;
+  display: block;
+  margin-top: 10px;
+  color: var(--accent);
+}
+
+.sc-assignees {
+  margin: 8px 0 4px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.sc-assignees-label,
+.sc-assignees-val {
+  color: var(--text2);
+}
+
+.sc-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.sc-assign-link {
+  color: var(--accent) !important;
+}
+
+.assign-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+}
+
+.assign-suite-name {
+  color: var(--accent);
+}
+
+.tester-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tester-check-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.tester-check-item:hover {
+  border-color: var(--border2);
+}
+
+.tester-check-item.is-assigned {
+  border-color: rgba(212, 168, 75, 0.3);
+  background: rgba(212, 168, 75, 0.05);
+}
+
+.tester-check-item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.tester-check-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tester-name {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.tester-tag {
+  font-size: 10px;
+  color: var(--accent);
+  background: rgba(212, 168, 75, 0.1);
+  border: 1px solid rgba(212, 168, 75, 0.25);
+  padding: 1px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Extracted from inline styles in suites.pug ── */
+
+/* .sc-header override: column layout for suite cards */
+.sc-header--col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Edit suite inline form (hidden by default) */
+.edit-suite-form--hidden {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.edit-suite-input {
+  padding: 4px 8px;
+  font-size: 16px;
+  background: var(--bg3);
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+}
+
+.edit-suite-textarea {
+  padding: 6px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  background: var(--bg3);
+  color: var(--text2);
+  border: 1px solid var(--border2);
+  border-radius: 3px;
+  resize: vertical;
+}
+
+.edit-suite-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Save button accent variant */
+.btn-sm--save {
+  background: var(--accent);
+  color: #0e0e0f;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Suite name wrapper */
+.sc-name-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* Row holding the suite name + edit/delete buttons */
+.sc-name-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.sc-name {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Edit button group */
+.sc-edit-btns {
+  display: flex;
+  gap: 6px;
+}
+
+/* Edit pencil button */
+.sc-edit-btn {
+  background: transparent;
+  border: none;
+  color: var(--text2);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.sc-edit-btn:hover {
+  color: var(--text);
+}
+
+/* "Create one" link in the empty state */
+.empty-create-link {
+  cursor: pointer;
+}
+
+/* Modal backdrop: hidden by default */
+.modal-backdrop--hidden {
+  display: none;
+}

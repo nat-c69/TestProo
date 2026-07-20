@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestPro | Test Case Management</title>
+    <meta
+      name="description"
+      content="TestPro helps QA teams organize projects, suites, test cases, results, tickets, and team activity in one focused workspace."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/landing.css">
+  </head>
+  <body class="landing-page">
+    <header class="landing-nav" aria-label="Main navigation">
+      <a class="landing-brand" href="/" aria-label="TestPro home">
+        <span class="landing-brand-mark">TP</span>
+        <span>TestPro</span>
+      </a>
+      <nav class="landing-links" aria-label="Page sections">
+        <a href="/login">Login</a>
+        <a class="btn btn-primary" href="/register">Create Account</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Test case management system</p>
+          <h1 id="hero-title">TestPro</h1>
+          <p class="hero-lede">
+            A focused QA workspace for organizing projects, test suites, cases,
+            results, defects, and team ownership without clutter.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/register">Start Tracking</a>
+            <a class="btn" href="/login">Sign In</a>
+          </div>
+          <dl class="hero-metrics" aria-label="Product highlights">
+            <div>
+              <dt>187</dt>
+              <dd>Total cases</dd>
+            </div>
+            <div>
+              <dt>84%</dt>
+              <dd>Suite health</dd>
+            </div>
+            <div>
+              <dt>12</dt>
+              <dd>Open defects</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="product-preview" aria-label="TestPro dashboard preview">
+          <div class="preview-topbar">
+            <div>
+              <span class="preview-label">Active Project</span>
+              <strong>Release QA - Payments</strong>
+            </div>
+            <span class="nav-role-badge role-manager">manager</span>
+          </div>
+
+          <div class="preview-stat-grid">
+            <div class="preview-stat stat-pass">
+              <span>148</span>
+              <small>Passing</small>
+            </div>
+            <div class="preview-stat stat-fail">
+              <span>12</span>
+              <small>Failing</small>
+            </div>
+            <div class="preview-stat stat-pending">
+              <span>27</span>
+              <small>Pending</small>
+            </div>
+            <div class="preview-stat stat-total">
+              <span>187</span>
+              <small>Total</small>
+            </div>
+          </div>
+
+          <div class="preview-columns">
+            <section class="preview-panel" aria-labelledby="preview-suite-title">
+              <h2 id="preview-suite-title">Suite Health</h2>
+              <div class="suite-preview-row">
+                <div>
+                  <span>Checkout Regression</span>
+                  <small>43 pass / 3 fail</small>
+                </div>
+                <span class="health-score">93%</span>
+                <div class="mini-bar" aria-hidden="true">
+                  <span class="mini-fill" style="width: 93%"></span>
+                </div>
+              </div>
+              <div class="suite-preview-row">
+                <div>
+                  <span>Account Security</span>
+                  <small>31 pass / 7 pending</small>
+                </div>
+                <span class="health-score pending">82%</span>
+                <div class="mini-bar" aria-hidden="true">
+                  <span class="mini-fill warn" style="width: 82%"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="preview-panel" aria-labelledby="preview-failure-title">
+              <h2 id="preview-failure-title">Recent Failures</h2>
+              <div class="failure-preview-row">
+                <span class="tc-id">TC-042</span>
+                <span>Refund confirmation email</span>
+                <strong>high</strong>
+              </div>
+              <div class="failure-preview-row">
+                <span class="tc-id">TC-109</span>
+                <span>Expired card validation</span>
+                <strong>medium</strong>
+              </div>
+              <div class="failure-preview-row">
+                <span class="tc-id">TC-133</span>
+                <span>Mobile receipt layout</span>
+                <strong>low</strong>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow-section" id="workflow" aria-labelledby="workflow-title">
+        <div class="section-heading">
+          <p class="eyebrow">Workflow</p>
+          <h2 id="workflow-title">From project setup to defect follow-up.</h2>
+        </div>
+        <ol class="workflow-track">
+          <li>
+            <span>01</span>
+            <strong>Projects</strong>
+            <p>Group QA work by release, client, module, or delivery milestone.</p>
+          </li>
+          <li>
+            <span>02</span>
+            <strong>Suites</strong>
+            <p>Split coverage into readable areas with assignees and progress.</p>
+          </li>
+          <li>
+            <span>03</span>
+            <strong>Test Cases</strong>
+            <p>Capture steps, priority, status, evidence, and execution notes.</p>
+          </li>
+          <li>
+            <span>04</span>
+            <strong>Tickets</strong>
+            <p>Raise defects from failed cases and keep resolution visible.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="feature-section" id="features" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">Built for daily QA work</p>
+          <h2 id="features-title">Everything visible, nothing noisy.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-marker marker-pass"></span>
+            <h3>Live Suite Health</h3>
+            <p>See pass, fail, pending, and total counts across your active project.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-marker marker-pending"></span>
+            <h3>Role Based Access</h3>
+            <p>Admins, managers, and testers get the controls that match their work.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-marker marker-fail"></span>
+            <h3>Defect Tracking</h3>
+            <p>Keep tickets close to failed tests so context is easy to recover.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-marker marker-accent"></span>
+            <h3>Project Notifications</h3>
+            <p>Surface due dates, suite completion, and important team activity.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

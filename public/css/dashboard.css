@@ -1,0 +1,267 @@
+/* ---- Dashboard ---- */
+.display-title {
+  font-family: var(--font-serif);
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.dash-sub {
+  color: var(--text2);
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.dash-header {
+  margin-bottom: 36px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 44px;
+}
+
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-pass {
+  border-color: var(--pass);
+}
+
+.stat-fail {
+  border-color: var(--fail);
+}
+
+.stat-pending {
+  border-color: var(--pending);
+}
+
+.stat-total {
+  border-color: var(--accent);
+}
+
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stat-pass .stat-num {
+  color: var(--pass);
+}
+
+.stat-fail .stat-num {
+  color: var(--fail);
+}
+
+.stat-pending .stat-num {
+  color: var(--pending);
+}
+
+.stat-total .stat-num {
+  color: var(--accent);
+}
+
+.stat-label {
+  color: var(--text2);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+}
+
+.dash-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.section-title {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.run-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.run-row {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.run-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.run-name {
+  font-size: 13px;
+  color: var(--text);
+}
+
+.run-date {
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.bar-track {
+  height: 4px;
+  background: var(--bg3);
+  border-radius: 2px;
+  width: 120px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--pass);
+  border-radius: 2px;
+}
+
+.run-stats {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.run-dur {
+  color: var(--text2);
+}
+
+.suite-health-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.suite-health-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: block;
+  color: var(--text);
+}
+
+.suite-health-card:hover {
+  border-color: var(--border2);
+}
+
+.shc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.shc-name {
+  font-size: 12px;
+}
+
+.shc-percentage {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--pass);
+}
+
+.shc-bar {
+  height: 3px;
+  background: var(--bg3);
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+
+.shc-fill {
+  height: 100%;
+  background: #49fa03;
+  border-radius: 2px;
+}
+
+.shc-counts {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.failure-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.failure-row {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fail-meta {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fail-id {
+  font-size: 11px;
+  color: var(--fail);
+}
+
+.fail-suite {
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.fail-title {
+  flex: 1;
+  font-size: 12px;
+}
+
+.fail-edit {
+  font-size: 11px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.dash-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.dash-project-scope {
+  color: var(--accent);
+}

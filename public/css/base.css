@@ -1,0 +1,45 @@
+/*Design tokens*/
+:root {
+  --bg: #0e0e0f;
+  --bg2: #202022;
+  --bg3: #313136;
+  --border: #48484b;
+  --border2: #38383e;
+  --text: #d6d6d6;
+  --text2: #9e9e98;
+  --accent: #d4a84b;
+  --accent2: #b8902f;
+  --pass: #3dba7c;
+  --fail: #e05252;
+  --warn: #e09a3a;
+  --pending: #6b8fd4;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent2);
+}
