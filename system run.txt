@@ -1,0 +1,31 @@
+guide to run the system:
+
+1. Input "npm install" on terminal to download dependencies like express, socket.io, mysql2, etc.
+
+2. Download Python 3.10.0 (recommended) to run the RASA AI 
+
+3. python -m venv rasaenv 
+
+to activate the virtual environment:
+rasaenv\Scripts\activate
+
+pip install rasa
+
+4. Train rasa 
+
+- cd chatbot
+rasaenv\Scripts\activate
+rasa train
+
+5. Run rasa (3 terminals)
+
+1st terminal (start the rasa main server):
+- cd chatbot
+- rasa run -m models --enable-api --cors "*"
+
+2nd terminal (start rasa action server):
+- cd chatbot
+- rasa run actions
+
+3rd terminal:
+- node server.js

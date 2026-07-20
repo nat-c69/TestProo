@@ -1,0 +1,11 @@
+node_modules/
+
+.codex-server.*.log
+npm-debug.log*
+
+public/uploads/
+
+chatbot/actions/__pycache__/
+chatbot/models/*.tar.gz
+
+.env
