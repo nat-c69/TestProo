@@ -1,0 +1,113 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - help
+  - how_to_use
+  - get_test_stats
+  - get_project_status
+  - get_ticket_summary
+  - get_my_assignments
+  - get_recent_failures
+  - mood
+  - get_suite_assignees
+  - get_project_members
+  - get_recent_activity
+  - get_specific_suite_summary
+  - inform
+  - nlu_fallback
+
+entities:
+  - suite_name
+  - status
+  - severity
+  - project_name
+  - timeframe
+
+slots:
+  requested_suite:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: suite_name
+      - type: from_text
+        not_intent:
+          - get_specific_suite_summary
+          - get_suite_assignees
+        conditions:
+          - active_loop: suite_assignees_form
+          - active_loop: specific_suite_summary_form
+  requested_project:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: project_name
+      - type: from_text
+        not_intent:
+          - get_project_members
+        conditions:
+          - active_loop: project_members_form
+
+forms:
+  suite_assignees_form:
+    required_slots:
+      - requested_suite
+  project_members_form:
+    required_slots:
+      - requested_project
+  specific_suite_summary_form:
+    required_slots:
+      - requested_suite
+
+# Static responses, Rasa randomly picks one from the list
+responses:
+  utter_greet:
+    - text: "Hey! How can I help you?"
+    - text: "Hi! Do you need any help?"
+    - text: "Good day! What can I help with?"
+    - text: "Greetings! How may I assist you today?"
+    - text: "Hello there! What can I do for you?"
+    - text: "Welcome! How can I help you today?"
+
+  utter_goodbye:
+    - text: "Goodbye! Come back anytime."
+    - text: "See you! Good luck with testing."
+    - text: "Bye! Let me know if you need anything."
+    - text: "Take care! Feel free to ask anytime."
+
+  utter_help:
+    - text: "Here's what you can ask me:\n> How many tests passed?\n> What suites am I assigned to?\n> Show open tickets / Show critical tickets\n> Show project status\n> What failed recently?\n> Specific suite summary\n> How do I use this app?"
+
+  utter_how_to_use:
+    - text: "Here's a quick guide to TestPro:\n Projects — create and manage test projects with due dates\n Suites — group related test cases into suites\nTest Cases — write, run and submit test results\nTickets — raise bug tickets when a test fails\nNotifications — get notified when assigned or when tests complete\nProfile — update your name, photo and password\n\nManagers can create projects, suites and assign members.\nTesters can view their assigned suites and submit results."
+
+  utter_mood:
+    - text: "I'm always doing great! How can I help?"
+    - text: "Never been better! Ready to help with anything."
+    - text: "I'm here and ready to assist, just like always!"
+    - text: "Living my best digital life! What's up?"
+    - text: "I'm having a great digital day! What can I do for you?"
+    - text: "Always ready and excited to lend a hand!"
+
+  utter_ask_requested_suite:
+    - text: "Which suite would you like to check?"
+    
+  utter_ask_requested_project:
+    - text: "Which project are you asking about?"
+
+  utter_default:
+    - text: "Sorry, I didn't understand that. I can only help with TestPro-related questions!"
+
+# Custom Python actions for DB queries
+actions:
+  - action_get_test_stats
+  - action_get_project_status
+  - action_get_ticket_summary
+  - action_get_my_assignments
+  - action_get_recent_failures
+  - action_get_suite_assignees
+  - action_get_project_members
+  - action_get_recent_activity
+  - action_get_specific_suite_summary
+  - action_custom_fallback

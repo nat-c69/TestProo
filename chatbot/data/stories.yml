@@ -1,0 +1,17 @@
+version: "3.1"
+
+stories:
+
+- story: greet then ask for help
+  steps:
+    - intent: greet
+    - action: utter_greet
+    - intent: help
+    - action: utter_help
+
+- story: check tests then goodbye
+  steps:
+    - intent: get_test_stats
+    - action: action_get_test_stats
+    - intent: goodbye
+    - action: utter_goodbye

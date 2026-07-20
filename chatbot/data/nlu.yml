@@ -1,0 +1,217 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - good morning
+    - good afternoon
+    - good evening
+    - hey friend
+    - what's up
+    - yo
+    - hiya
+    - howdy
+    - sup
+    - greetings
+    - hi there
+    - hello there
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - thanks
+
+- intent: help
+  examples: |
+    - help
+    - help me
+    - i need help
+    - can you help
+    - can you help me
+    - what can you do
+    - what can I ask
+    - how do you work
+    - show me what you can do
+    - what do you know
+    - what are your features
+    - what questions can I ask
+    - assist me
+    - assistance
+    - commands
+    - show commands
+    - what can I say
+
+- intent: mood
+  examples: |
+    - are you happy
+    - are you having a good day
+    - are you ok
+    - do you feel good?
+    - do you have a great day
+    - how's it going
+    - hello, how are you?
+    - hey how are you?
+    - hi how are you?
+    - hi how u doing
+
+- intent: get_test_stats
+  examples: |
+    - how many tests failed
+    - how many tests passed
+    - what is the pass rate
+    - show me test results
+    - how many tests are pending
+    - how many failed tests are there
+    - give me the test summary
+    - show overall test stats
+    - what is the overall test status
+    - test statistics
+    - show test stats
+    - total tests
+    - how many total tests
+    - what is the failure count
+    - how many tests are there
+    - pass fail stats
+    - test results summary
+    - overall results
+    - how many passed and failed
+    - show me the test numbers
+
+- intent: get_project_status
+  examples: |
+    - overall project
+    - how is the project doing
+    - show project status
+    - what projects are there
+    - how is a specific project doing
+    - is the project on track
+    - which project is due soon
+    - show me all projects
+    - project summary
+    - give me a project summary
+    - project overview
+    - show project overview
+    - what is the project status
+    - list all projects
+    - project progress
+
+- intent: get_ticket_summary
+  examples: |
+    - tickets
+    - show open tickets
+    - how many tickets are open
+    - show [critical](severity) tickets
+    - any [high](severity) severity tickets
+    - how many tickets are unresolved
+    - list all tickets
+    - how many [in progress](status) tickets
+    - show [resolved](status) tickets
+
+- intent: get_my_assignments
+  examples: |
+    - what am I assigned to
+    - what are my assignments
+    - show my suites
+    - what tests do I have
+    - what am I working on
+    - show me my work
+    - my assignments
+    - what suites am I in
+    - show my tasks
+    - what do I need to do
+    - my work
+    - show assignments
+
+- intent: get_recent_failures
+  examples: |
+    - what failed recently
+    - show recent failures
+    - any new failures
+    - what tests failed today
+    - show me what broke
+    - recent test failures
+    - what broke recently
+    - latest failures
+    - show me recent failures
+    - any failures today
+    - what went wrong recently
+    - what was failing lately
+    - new test failures
+    - show latest broken tests
+    - what tests broke
+
+- intent: how_to_use
+  examples: |
+    - how to use
+    - how do I use this app
+    - how does this work
+    - what is this app for
+    - how do I get started
+    - explain the app to me
+    - what can I do here
+    - how do I navigate this
+    - give me a guide
+    - show me how to use TestPro
+
+- intent: get_specific_suite_summary
+  examples: |
+    - suite summary
+    - i want to know suite summary
+    - what is the progress of a suite
+    - show me a specific suite overview
+    - how is a suite doing
+    - suite progress for a specific one
+    - show summary of a suite
+
+- intent: get_suite_assignees
+  examples: |
+    - i want to know who is assigned to a suite
+    - who is assigned to a suite
+    - who is testing this suite
+    - who is working on a suite
+    - what team is on the suite
+    - who is in charge of this suite
+    - suite assignments
+
+- intent: get_project_members
+  examples: |
+    - project members
+    - i want to know who is on a project
+    - show me the project team
+    - who is part of a project
+    - see project members
+    - who is involved in a project
+    - who is working on a project
+    - show me the team for a project
+    - who is on the project
+    - i want to see the project members
+
+- intent: get_recent_activity
+  examples: |
+    - show me [today](timeframe) activity
+    - show me [yesterday](timeframe) activity
+    - how many tests were run [today](timeframe)
+    - how many tests were run [yesterday](timeframe)
+    - what was tested [today](timeframe)
+    - what was tested [yesterday](timeframe)
+    - show me the recent activity for [today](timeframe)
+    - show me the recent activity for [yesterday](timeframe)
+    - how many tests did we run [today](timeframe)
+    - how many tests did we run [yesterday](timeframe)
+    
+- intent: inform
+  examples: |
+    - Quality Assurance
+    - Product Safety Testing
+    - Phase 1
+    - Food Nutrition Analysis
+    - Toy Durability Tests
+    - Beta Release
+    - Packaging Tests
+    - Electronics Safety
+    - Summer Accessories

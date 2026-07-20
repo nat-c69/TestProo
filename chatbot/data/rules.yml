@@ -1,0 +1,149 @@
+version: "3.1"
+
+rules:
+# Static intents — handled by domain.yml responses
+- rule: Greet user
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- rule: Say goodbye
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- rule: Offer help
+  steps:
+    - intent: help
+    - action: utter_help
+
+- rule: Explain how to use
+  steps:
+    - intent: how_to_use
+    - action: utter_how_to_use
+
+- rule: Get test statistics
+  steps:
+    - intent: get_test_stats
+    - action: action_get_test_stats
+
+- rule: Get project status
+  steps:
+    - intent: get_project_status
+    - action: action_get_project_status
+
+- rule: Get ticket summary
+  steps:
+    - intent: get_ticket_summary
+    - action: action_get_ticket_summary
+
+- rule: Get my assignments
+  steps:
+    - intent: get_my_assignments
+    - action: action_get_my_assignments
+
+- rule: Get recent failures
+  steps:
+    - intent: get_recent_failures
+    - action: action_get_recent_failures
+
+- rule: Ask mood
+  steps:
+    - intent: mood
+    - action: utter_mood
+
+- rule: Activate suite assignees form
+  steps:
+    - intent: get_suite_assignees
+    - action: suite_assignees_form
+    - active_loop: suite_assignees_form
+  wait_for_user_input: false
+
+- rule: Submit suite assignees form
+  condition:
+    - active_loop: suite_assignees_form
+  steps:
+    - action: suite_assignees_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_suite: value
+    - action: action_get_suite_assignees
+
+- rule: Activate project members form
+  steps:
+    - intent: get_project_members
+    - action: project_members_form
+    - active_loop: project_members_form
+  wait_for_user_input: false
+
+- rule: Submit project members form
+  condition:
+    - active_loop: project_members_form
+  steps:
+    - action: project_members_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_project: value
+    - action: action_get_project_members
+
+- rule: Get recent activity
+  steps:
+    - intent: get_recent_activity
+    - action: action_get_recent_activity
+
+- rule: Activate specific suite summary form
+  steps:
+    - intent: get_specific_suite_summary
+    - action: specific_suite_summary_form
+    - active_loop: specific_suite_summary_form
+  wait_for_user_input: false
+
+- rule: Submit specific suite summary form
+  condition:
+    - active_loop: specific_suite_summary_form
+  steps:
+    - action: specific_suite_summary_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_suite: value
+    - action: action_get_specific_suite_summary
+
+- rule: Handle fallback input during suite assignees form
+  condition:
+    - active_loop: suite_assignees_form
+  steps:
+    - intent: nlu_fallback
+    - action: suite_assignees_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_suite: value
+    - action: action_get_suite_assignees
+
+- rule: Handle fallback input during project members form
+  condition:
+    - active_loop: project_members_form
+  steps:
+    - intent: nlu_fallback
+    - action: project_members_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_project: value
+    - action: action_get_project_members
+
+- rule: Handle fallback input during specific suite summary form
+  condition:
+    - active_loop: specific_suite_summary_form
+  steps:
+    - intent: nlu_fallback
+    - action: specific_suite_summary_form
+    - active_loop: null
+    - slot_was_set:
+        - requested_suite: value
+    - action: action_get_specific_suite_summary
+
+- rule: Handle fallback for unrecognized messages
+  condition:
+    - active_loop: null
+  steps:
+    - intent: nlu_fallback
+    - action: action_custom_fallback
